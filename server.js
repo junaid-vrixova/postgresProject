@@ -16,16 +16,16 @@ app.use(express.json());
 // routes
 
 app.use("/api", frontRoutes)
-// app.use('/', (req, res) => {
-//     res.send("hello postgres")
-// })
+app.use('/', (req, res) => {
+    res.send("<h1>Welcome postgress project</h1>")
+})
 
 let scanDB = async () => {
     await connectDb()
     //to create tables to pgadmin
     await connection.sync({alter:true})
     app.listen(port, (req, res) => {
-        console.log("server run")
+        console.log(`server run on ${port}`)
     })
 
 }
